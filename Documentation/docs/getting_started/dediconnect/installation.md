@@ -22,13 +22,21 @@ Use [Microsoft Remote Desktop](https://www.microsoft.com/en-us/p/microsoft-remot
 If your machine doesn’t have an `Administrator` account, [learn how to activate it >](/getting_started/dediconnect/installation#activate-administrator-user-on-windows)
 :::
 
-### 2. Open "PowerShell"
+### 2. Update your machine
+Make sure your machine is fully updated before continuing.
+Type `Update` in the search bar, then hit `Enter`. Then click `Check for updates` and install any available updates.
 
-Click the `Windows Start` button, type `PowerShell`, then hit `Enter`.
+Ensure the Windows Update screen says `You're up to date` before continuing.
 
-![Windows install 1](/img/getting_started/dediconnect/installation/windows_install_1.jpeg)
+![Windows install 3](/img/getting_started/dediconnect/installation/windows_install_3.jpg)
 
-### 3. Run command in PowerShell
+### 3. Open "PowerShell"
+
+Type `PowerShell` in the search bar, then hit `Enter`.
+
+![Windows install 1](/img/getting_started/dediconnect/installation/windows_install_1.jpg)
+
+### 4. Run command in PowerShell
 
 Copy the appropriate command for your OS, paste it into PowerShell, and press `Enter`. The script will run and automatically restart your machine when finished.
 
