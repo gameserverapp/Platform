@@ -5115,6 +5115,17 @@ components:
           type: integer
           example: 1
           nullable: true
+        type:
+          description: 'Pack type (single or collection)'
+          type: string
+          enum:
+            - single
+            - collection
+          example: single
+        is_child:
+          description: 'Whether this pack is a child of a collection'
+          type: boolean
+          example: false
         order_id:
           description: 'Display order sequence'
           type: integer
@@ -5123,6 +5134,21 @@ components:
         restrictions:
           description: 'Delivery and purchase restriction settings'
           type: object
+        parent:
+          description: 'Parent collection summary when this pack is a child'
+          properties:
+            uuid:
+              type: string
+              format: uuid
+            name:
+              type: string
+          type: object
+          nullable: true
+        children:
+          description: 'Child packs when this pack is a collection'
+          type: array
+          items:
+            $ref: '#/components/schemas/ShopPack'
         created_at:
           description: 'Creation timestamp'
           type: string
@@ -5188,6 +5214,9 @@ components:
           type: integer
           example: 1
           nullable: true
+        restrictions:
+          description: 'Delivery and purchase restriction settings'
+          type: object
         created_at:
           description: 'Creation timestamp'
           type: string
