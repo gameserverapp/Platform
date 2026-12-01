@@ -35,6 +35,12 @@ Install Syncthing ([how to](/dashboard/machines/services#how-to-install-a-servic
 
 ![Syncthing syncing setup 1](/img/dashboard/machines/services/syncthing_settings_1.jpg)
 
+If you see a warning about an unverified certificate, click `Advanced` and then `Proceed to ...` to continue. \
+The connection is secure and encrypted, but is using a self-signed certificate which causes the warning.
+
+![Syncthing syncing setup 1](/img/dashboard/machines/services/syncthing_settings_1_1.jpg)
+
+
 #### 2. Find & copy Syncthing ID from Machine A
 
 In the Syncthing interface, click `Actions` and then `Show ID` to reveal the machine’s unique identifier.
