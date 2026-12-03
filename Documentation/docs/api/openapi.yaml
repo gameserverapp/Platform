@@ -625,7 +625,7 @@ paths:
                   example: 'My config template'
                 app_id:
                   type: integer
-                  example: '376030'
+                  example: '1'
               type: object
       responses:
         '200':
@@ -3096,7 +3096,7 @@ paths:
             application/json:
               schema:
                 properties:
-                  error: { type: string, example: "You cannot do this yet. Please wait 60\n     *                                            second(s) between calls for the same player." }
+                  error: { type: string, example: 'You cannot do this yet. Please wait 60 second(s) between calls for the same player.' }
                 type: object
       security:
         -
@@ -3177,7 +3177,7 @@ paths:
             application/json:
               schema:
                 properties:
-                  error: { type: string, example: "You cannot do this yet. Please wait 120\n     *                                            second(s) between calls for the same player." }
+                  error: { type: string, example: 'You cannot do this yet. Please wait 120 second(s) between calls for the same player.' }
                 type: object
       security:
         -
@@ -3233,7 +3233,7 @@ paths:
             application/json:
               schema:
                 properties:
-                  error: { type: string, example: "You cannot do this yet. Please wait 120\n     *                                            second(s) between calls for the same player." }
+                  error: { type: string, example: 'You cannot do this yet. Please wait 120 second(s) between calls for the same player.' }
                 type: object
       security:
         -
@@ -3314,7 +3314,7 @@ paths:
             application/json:
               schema:
                 properties:
-                  error: { type: string, example: "You cannot do this yet. Please wait 120\n     *                                            second(s) between calls for the same player." }
+                  error: { type: string, example: 'You cannot do this yet. Please wait 120 second(s) between calls for the same player.' }
                 type: object
       security:
         -
@@ -3370,7 +3370,7 @@ paths:
             application/json:
               schema:
                 properties:
-                  error: { type: string, example: "You cannot do this yet. Please wait 120\n     *                                            second(s) between calls for the same player." }
+                  error: { type: string, example: 'You cannot do this yet. Please wait 120 second(s) between calls for the same player.' }
                 type: object
       security:
         -
@@ -3429,7 +3429,7 @@ paths:
             application/json:
               schema:
                 properties:
-                  error: { type: string, example: "You cannot do this yet. Please wait 5\n     *                                            second(s) between calls for the same player." }
+                  error: { type: string, example: 'You cannot do this yet. Please wait 5 second(s) between calls for the same player.' }
                 type: object
       security:
         -
@@ -3500,7 +3500,7 @@ paths:
             application/json:
               schema:
                 properties:
-                  error: { type: string, example: "You cannot do this yet. Please wait 5\n     *                                            second(s) between calls for the same player." }
+                  error: { type: string, example: 'You cannot do this yet. Please wait 5 second(s) between calls for the same player.' }
                 type: object
       security:
         -
@@ -3575,7 +3575,7 @@ paths:
             application/json:
               schema:
                 properties:
-                  error: { type: string, example: "You cannot do this yet. Please wait 5\n     *                                            second(s) between calls for the same player." }
+                  error: { type: string, example: 'You cannot do this yet. Please wait 5 second(s) between calls for the same player.' }
                 type: object
       security:
         -
@@ -3629,7 +3629,7 @@ paths:
             application/json:
               schema:
                 properties:
-                  error: { type: string, example: "You cannot do this yet. Please wait 5\n     *                                            second(s) between calls for the same player." }
+                  error: { type: string, example: 'You cannot do this yet. Please wait 5 second(s) between calls for the same player.' }
                 type: object
       security:
         -
@@ -3832,6 +3832,115 @@ paths:
         -
           systemapi-passport:
             - shop-pack
+    post:
+      tags:
+        - Monetization
+      summary: 'Create a Shop pack'
+      description: 'Create a new single or collection Shop pack (collections are created with 2 default sub packages) and optionally set all pack settings, restrictions, and delivery_content.'
+      operationId: createShopPack
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+                - app_id
+                - type
+              properties:
+                name:
+                  type: string
+                  example: 'Starter Kit'
+                app_id:
+                  type: integer
+                  example: 1
+                type:
+                  type: string
+                  enum: [single, collection]
+                  example: single
+                description:
+                  type: string
+                  example: 'Get started with basic tools'
+                  nullable: true
+                labels:
+                  type: array
+                  items: { type: string }
+                  nullable: true
+                image:
+                  description: 'Base64 data URI of the image (png, jpg, jpeg, gif; max 1 MB), or null to remove'
+                  type: string
+                  nullable: true
+                order_id:
+                  type: integer
+                  example: 1
+                shop_pack_group_id:
+                  type: integer
+                  example: 2
+                  nullable: true
+                token_price:
+                  type: integer
+                  example: 100
+                token_discount_price:
+                  type: integer
+                  example: 80
+                  nullable: true
+                quantity:
+                  type: integer
+                  maximum: 5
+                  minimum: 1
+                  example: 1
+                published:
+                  type: boolean
+                  example: true
+                custom_role_id:
+                  type: integer
+                  nullable: true
+                block_discount:
+                  type: boolean
+                  example: false
+                requires_player_online:
+                  type: boolean
+                  example: true
+                cluster_uuid:
+                  type: string
+                  format: uuid
+                  nullable: true
+                gameserver_id:
+                  type: integer
+                  nullable: true
+                blocked_gameserver_ids:
+                  type: array
+                  items: { type: integer }
+                  nullable: true
+                character_level:
+                  properties: { setting: { type: string, enum: [a, b], nullable: true }, level: { type: integer, nullable: true } }
+                  type: object
+                  nullable: true
+                purchase_limits:
+                  properties: { single_purchase: { type: boolean }, limit: { type: integer, nullable: true }, limit_days: { type: integer, nullable: true } }
+                  type: object
+                  nullable: true
+                delivery_content:
+                  type: object
+                  nullable: true
+              type: object
+      responses:
+        '201':
+          description: 'Shop pack created'
+          content:
+            application/json:
+              schema:
+                properties:
+                  data: { $ref: '#/components/schemas/ShopPack' }
+                type: object
+        '400':
+          description: 'Import lock active'
+        '422':
+          description: 'Validation or deliverable error'
+      security:
+        -
+          systemapi-passport:
+            - shop-pack
   '/system-api/v2/shop-pack/{uuid}':
     get:
       tags:
@@ -3859,6 +3968,380 @@ paths:
                 type: object
         '404':
           description: 'Shop pack not found'
+      security:
+        -
+          systemapi-passport:
+            - shop-pack
+    put:
+      tags:
+        - Monetization
+      summary: 'Update a Shop pack'
+      description: "Partially or fully update a Shop pack's settings, order, group, publish state, restrictions, and optional delivery_content."
+      operationId: updateShopPack
+      parameters:
+        -
+          name: uuid
+          in: path
+          description: 'UUID of the Shop pack'
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                  example: 'Starter Kit'
+                description:
+                  type: string
+                  example: 'Get started with basic tools'
+                  nullable: true
+                labels:
+                  type: array
+                  items: { type: string }
+                  nullable: true
+                image:
+                  description: 'Base64 data URI of the image (png, jpg, jpeg, gif; max 1 MB), or null to remove'
+                  type: string
+                  nullable: true
+                order_id:
+                  type: integer
+                  example: 1
+                shop_pack_group_id:
+                  type: integer
+                  example: 2
+                  nullable: true
+                token_price:
+                  type: integer
+                  example: 100
+                token_discount_price:
+                  type: integer
+                  example: 80
+                  nullable: true
+                quantity:
+                  type: integer
+                  maximum: 5
+                  minimum: 1
+                  example: 1
+                published:
+                  type: boolean
+                  example: true
+                custom_role_id:
+                  type: integer
+                  nullable: true
+                block_discount:
+                  type: boolean
+                  example: false
+                requires_player_online:
+                  type: boolean
+                  example: true
+                cluster_uuid:
+                  type: string
+                  format: uuid
+                  nullable: true
+                gameserver_id:
+                  type: integer
+                  nullable: true
+                blocked_gameserver_ids:
+                  type: array
+                  items: { type: integer }
+                  nullable: true
+                character_level:
+                  properties: { setting: { type: string, enum: [a, b], nullable: true }, level: { type: integer, nullable: true } }
+                  type: object
+                  nullable: true
+                purchase_limits:
+                  properties: { single_purchase: { type: boolean }, limit: { type: integer, nullable: true }, limit_days: { type: integer, nullable: true } }
+                  type: object
+                  nullable: true
+                delivery_content:
+                  type: object
+                  nullable: true
+              type: object
+      responses:
+        '200':
+          description: 'Shop pack updated'
+          content:
+            application/json:
+              schema:
+                properties:
+                  data: { $ref: '#/components/schemas/ShopPack' }
+                type: object
+        '400':
+          description: 'Import lock active'
+        '404':
+          description: 'Shop pack not found'
+        '422':
+          description: 'Validation or deliverable error'
+      security:
+        -
+          systemapi-passport:
+            - shop-pack
+    delete:
+      tags:
+        - Monetization
+      summary: 'Delete a Shop pack'
+      description: 'Detach group, delete any child sub packages, and delete the Shop pack.'
+      operationId: deleteShopPack
+      parameters:
+        -
+          name: uuid
+          in: path
+          description: 'UUID of the Shop pack'
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Shop pack deleted'
+          content:
+            application/json:
+              schema:
+                properties:
+                  data: { properties: { message: { type: string, example: 'Shop pack deleted' } }, type: object }
+                type: object
+        '400':
+          description: 'Import lock active'
+        '404':
+          description: 'Shop pack not found'
+      security:
+        -
+          systemapi-passport:
+            - shop-pack
+  '/system-api/v2/shop-pack/{uuid}/clone':
+    post:
+      tags:
+        - Monetization
+      summary: 'Clone a Shop pack'
+      description: 'Duplicate an existing Shop pack including any linked upload and child sub packages.'
+      operationId: cloneShopPack
+      parameters:
+        -
+          name: uuid
+          in: path
+          description: 'UUID of the Shop pack to clone'
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Shop pack cloned'
+          content:
+            application/json:
+              schema:
+                properties:
+                  data: { $ref: '#/components/schemas/ShopPack' }
+                type: object
+        '400':
+          description: 'Import lock active'
+        '404':
+          description: 'Shop pack not found'
+      security:
+        -
+          systemapi-passport:
+            - shop-pack
+  '/system-api/v2/shop-pack/{uuid}/children':
+    post:
+      tags:
+        - Monetization
+      summary: 'Create a Shop pack child'
+      description: 'Add a new sub package child to a parent collection Shop pack.'
+      operationId: createShopPackChild
+      parameters:
+        -
+          name: uuid
+          in: path
+          description: 'UUID of the parent Shop pack'
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                  example: 'Sub package 3'
+                  nullable: true
+                order_id:
+                  type: integer
+                  example: 3
+                  nullable: true
+              type: object
+      responses:
+        '201':
+          description: 'Sub package created'
+          content:
+            application/json:
+              schema:
+                properties:
+                  data: { $ref: '#/components/schemas/ShopPack' }
+                type: object
+        '400':
+          description: 'Import lock active'
+        '404':
+          description: 'Parent Shop pack not found'
+        '422':
+          description: 'Validation error'
+      security:
+        -
+          systemapi-passport:
+            - shop-pack
+  '/system-api/v2/shop-pack/{uuid}/child/{childUuid}':
+    put:
+      tags:
+        - Monetization
+      summary: 'Update a Shop pack child'
+      description: 'Partially or fully update all settings, pricing, restrictions, order, and delivery_content of a collection child sub package.'
+      operationId: updateShopPackChild
+      parameters:
+        -
+          name: uuid
+          in: path
+          description: 'UUID of the parent Shop pack'
+          required: true
+          schema:
+            type: string
+            format: uuid
+        -
+          name: childUuid
+          in: path
+          description: 'UUID of the child sub package'
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                  example: 'Sub package 1'
+                description:
+                  type: string
+                  nullable: true
+                labels:
+                  type: array
+                  items: { type: string }
+                  nullable: true
+                image:
+                  description: 'Base64 data URI of the image (png, jpg, jpeg, gif; max 1 MB), or null to remove'
+                  type: string
+                  nullable: true
+                order_id:
+                  type: integer
+                  example: 1
+                token_price:
+                  type: integer
+                  example: 100
+                token_discount_price:
+                  type: integer
+                  example: 80
+                  nullable: true
+                quantity:
+                  type: integer
+                  maximum: 5
+                  minimum: 1
+                  example: 1
+                published:
+                  type: boolean
+                  example: true
+                custom_role_id:
+                  type: integer
+                  nullable: true
+                block_discount:
+                  type: boolean
+                  example: false
+                requires_player_online:
+                  type: boolean
+                  example: true
+                cluster_uuid:
+                  type: string
+                  format: uuid
+                  nullable: true
+                gameserver_id:
+                  type: integer
+                  nullable: true
+                blocked_gameserver_ids:
+                  type: array
+                  items: { type: integer }
+                  nullable: true
+                character_level:
+                  properties: { setting: { type: string, enum: [a, b], nullable: true }, level: { type: integer, nullable: true } }
+                  type: object
+                  nullable: true
+                purchase_limits:
+                  properties: { single_purchase: { type: boolean }, limit: { type: integer, nullable: true }, limit_days: { type: integer, nullable: true } }
+                  type: object
+                  nullable: true
+                delivery_content:
+                  type: object
+                  nullable: true
+              type: object
+      responses:
+        '200':
+          description: 'Sub package updated'
+          content:
+            application/json:
+              schema:
+                properties:
+                  data: { $ref: '#/components/schemas/ShopPack' }
+                type: object
+        '400':
+          description: 'Import lock active'
+        '404':
+          description: 'Parent or child Shop pack not found'
+        '422':
+          description: 'Validation or deliverable error'
+      security:
+        -
+          systemapi-passport:
+            - shop-pack
+    delete:
+      tags:
+        - Monetization
+      summary: 'Delete a Shop pack child'
+      description: 'Delete a child sub package from a collection (requires at least 2 remaining children).'
+      operationId: deleteShopPackChild
+      parameters:
+        -
+          name: uuid
+          in: path
+          description: 'UUID of the parent Shop pack'
+          required: true
+          schema:
+            type: string
+            format: uuid
+        -
+          name: childUuid
+          in: path
+          description: 'UUID of the child sub package'
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Sub package deleted'
+          content:
+            application/json:
+              schema:
+                properties:
+                  data: { properties: { message: { type: string, example: 'Deleted sub package' } }, type: object }
+                type: object
+        '400':
+          description: 'Import lock active or fewer than 2 children remaining'
+        '404':
+          description: 'Parent or child Shop pack not found'
       security:
         -
           systemapi-passport:
@@ -3906,6 +4389,106 @@ paths:
                 properties:
                   data: { type: array, items: { $ref: '#/components/schemas/SupporterTier' } }
                 type: object
+        '422':
+          description: 'Validation error'
+      security:
+        -
+          systemapi-passport:
+            - supporter-tier
+    post:
+      tags:
+        - Monetization
+      summary: 'Create a Supporter Tier'
+      description: 'Create a new Supporter Tier in the domain and optionally set all tier settings, restrictions, delivery_content, and expired_content.'
+      operationId: createSupporterTier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                  maxLength: 255
+                  minLength: 3
+                  example: 'VIP Tier'
+                description:
+                  type: string
+                  example: 'Supporter Tier perks'
+                  nullable: true
+                image:
+                  description: 'Base64 data URI of the image (png, jpg, jpeg, gif; max 1 MB), or null to remove'
+                  type: string
+                  nullable: true
+                type:
+                  type: string
+                  enum: [one_time_payment, subscription]
+                  example: one_time_payment
+                currency:
+                  type: string
+                  enum: [EUR, USD, GBP, BRL, CAD, AUD, PLN, CZK]
+                  example: EUR
+                price:
+                  type: number
+                  format: float
+                  minimum: 1
+                  example: 10
+                order_id:
+                  type: integer
+                  minimum: 0
+                  example: 999
+                active:
+                  type: boolean
+                  example: true
+                supporter_tier_group_id:
+                  type: integer
+                  example: 2
+                  nullable: true
+                custom_role_id:
+                  type: integer
+                  nullable: true
+                requires_player_online:
+                  type: boolean
+                  example: true
+                cluster_uuid:
+                  type: string
+                  format: uuid
+                  nullable: true
+                gameserver_id:
+                  type: integer
+                  nullable: true
+                blocked_gameserver_ids:
+                  type: array
+                  items: { type: integer }
+                  nullable: true
+                character_level:
+                  properties: { setting: { type: string, enum: [a, b], nullable: true }, level: { type: integer, minimum: 1, nullable: true } }
+                  type: object
+                  nullable: true
+                purchase_limits:
+                  properties: { single_purchase: { type: boolean }, limit: { type: integer, minimum: 0, nullable: true }, limit_days: { type: integer, minimum: 0, nullable: true }, subscription_limit_type: { type: integer, enum: [0, 1, 2], nullable: true } }
+                  type: object
+                  nullable: true
+                delivery_content:
+                  type: object
+                  nullable: true
+                expired_content:
+                  type: object
+                  nullable: true
+              type: object
+      responses:
+        '201':
+          description: 'Supporter Tier created (includes a warning field if PayPal sync failed)'
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/SupporterTier' }
+                  - { properties: { warning: { description: 'Present when the tier was created, but syncing with PayPal failed', type: string, example: 'Supporter Tier created, but could not update information at PayPal. Make sure the API key has the right permissions', nullable: true } }, type: object }
+        '422':
+          description: 'Validation or deliverable error'
       security:
         -
           systemapi-passport:
@@ -3932,9 +4515,172 @@ paths:
           content:
             application/json:
               schema:
+                $ref: '#/components/schemas/SupporterTier'
+        '404':
+          description: 'Supporter tier not found'
+      security:
+        -
+          systemapi-passport:
+            - supporter-tier
+    put:
+      tags:
+        - Monetization
+      summary: 'Update a Supporter Tier'
+      description: "Partially or fully update a Supporter Tier's settings, order, group, active state, restrictions, delivery_content, and expired_content."
+      operationId: updateSupporterTier
+      parameters:
+        -
+          name: uuid
+          in: path
+          description: 'UUID of the Supporter Tier'
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                  maxLength: 255
+                  minLength: 3
+                  example: 'VIP Tier'
+                description:
+                  type: string
+                  example: 'Supporter Tier perks'
+                  nullable: true
+                image:
+                  description: 'Base64 data URI of the image (png, jpg, jpeg, gif; max 1 MB), or null to remove'
+                  type: string
+                  nullable: true
+                type:
+                  type: string
+                  enum: [one_time_payment, subscription]
+                  example: subscription
+                currency:
+                  type: string
+                  enum: [EUR, USD, GBP, BRL, CAD, AUD, PLN, CZK]
+                  example: EUR
+                price:
+                  type: number
+                  format: float
+                  minimum: 1
+                  example: 10
+                order_id:
+                  type: integer
+                  minimum: 0
+                  example: 1
+                active:
+                  type: boolean
+                  example: true
+                supporter_tier_group_id:
+                  type: integer
+                  example: 2
+                  nullable: true
+                custom_role_id:
+                  type: integer
+                  nullable: true
+                requires_player_online:
+                  type: boolean
+                  example: true
+                cluster_uuid:
+                  type: string
+                  format: uuid
+                  nullable: true
+                gameserver_id:
+                  type: integer
+                  nullable: true
+                blocked_gameserver_ids:
+                  type: array
+                  items: { type: integer }
+                  nullable: true
+                character_level:
+                  properties: { setting: { type: string, enum: [a, b], nullable: true }, level: { type: integer, minimum: 1, nullable: true } }
+                  type: object
+                  nullable: true
+                purchase_limits:
+                  properties: { single_purchase: { type: boolean }, limit: { type: integer, minimum: 0, nullable: true }, limit_days: { type: integer, minimum: 0, nullable: true }, subscription_limit_type: { type: integer, enum: [0, 1, 2], nullable: true } }
+                  type: object
+                  nullable: true
+                delivery_content:
+                  type: object
+                  nullable: true
+                expired_content:
+                  type: object
+                  nullable: true
+              type: object
+      responses:
+        '200':
+          description: 'Supporter Tier updated (includes a warning field if PayPal sync failed)'
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/SupporterTier' }
+                  - { properties: { warning: { description: 'Present when the tier was updated, but syncing with PayPal failed', type: string, example: 'Supporter Tier updated, but could not update information at PayPal. Make sure the API key has the right permissions', nullable: true } }, type: object }
+        '404':
+          description: 'Supporter tier not found'
+        '422':
+          description: 'Validation or deliverable error'
+      security:
+        -
+          systemapi-passport:
+            - supporter-tier
+    delete:
+      tags:
+        - Monetization
+      summary: 'Delete a Supporter Tier'
+      description: 'Detach group and soft-delete the Supporter Tier.'
+      operationId: deleteSupporterTier
+      parameters:
+        -
+          name: uuid
+          in: path
+          description: 'UUID of the Supporter Tier'
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 'Supporter Tier deleted'
+          content:
+            application/json:
+              schema:
                 properties:
-                  data: { $ref: '#/components/schemas/SupporterTier' }
+                  data: { properties: { message: { type: string, example: 'Supporter Tier deleted' } }, type: object }
                 type: object
+        '404':
+          description: 'Supporter tier not found'
+      security:
+        -
+          systemapi-passport:
+            - supporter-tier
+  '/system-api/v2/supporter-tier/{uuid}/clone':
+    post:
+      tags:
+        - Monetization
+      summary: 'Clone a Supporter Tier'
+      description: 'Duplicate an existing Supporter Tier including any linked upload.'
+      operationId: cloneSupporterTier
+      parameters:
+        -
+          name: uuid
+          in: path
+          description: 'UUID of the Supporter Tier to clone'
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '201':
+          description: 'Supporter Tier cloned'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupporterTier'
         '404':
           description: 'Supporter tier not found'
       security:
@@ -5053,7 +5799,7 @@ components:
       type: object
     ShopPack:
       title: 'Shop pack'
-      description: 'Shop pack resource representation (delivery_content excluded)'
+      description: 'Shop pack resource representation'
       properties:
         uuid:
           description: 'Unique identifier for the Shop pack'
@@ -5068,6 +5814,11 @@ components:
           description: 'Description / content'
           type: string
           example: 'Get started with basic tools'
+          nullable: true
+        image_url:
+          description: 'Public URL of the uploaded image'
+          type: string
+          example: 'https://cdn.example.com/upload/image.png'
           nullable: true
         labels:
           description: 'Labels associated with the Shop pack'
@@ -5134,6 +5885,10 @@ components:
         restrictions:
           description: 'Delivery and purchase restriction settings'
           type: object
+        delivery_content:
+          description: 'Raw JSON deliverable actions configuration (omitted for collection parent packs)'
+          type: string
+          nullable: true
         parent:
           description: 'Parent collection summary when this pack is a child'
           properties:
@@ -5162,7 +5917,7 @@ components:
       type: object
     SupporterTier:
       title: 'Supporter Tier'
-      description: 'Supporter Tier resource representation (delivery_content excluded)'
+      description: 'Supporter Tier resource representation'
       properties:
         uuid:
           description: 'Unique identifier for the Supporter Tier'
@@ -5177,6 +5932,11 @@ components:
           description: Description
           type: string
           example: 'Supporter Tier perks'
+          nullable: true
+        image_url:
+          description: 'Public URL of the uploaded image'
+          type: string
+          example: 'https://cdn.example.com/upload/image.png'
           nullable: true
         price:
           description: 'Price of the Supporter Tier'
@@ -5217,6 +5977,14 @@ components:
         restrictions:
           description: 'Delivery and purchase restriction settings'
           type: object
+        delivery_content:
+          description: 'Raw JSON deliverable actions configuration'
+          type: string
+          nullable: true
+        expired_content:
+          description: 'Raw JSON expired actions configuration (present for subscription and Patreon tiers)'
+          type: string
+          nullable: true
         created_at:
           description: 'Creation timestamp'
           type: string

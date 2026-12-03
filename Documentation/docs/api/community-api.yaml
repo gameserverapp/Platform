@@ -549,6 +549,72 @@ paths:
           description: 'successful operation'
         '404':
           description: 'Page not found'
+  /api/v1/user/me/referrals:
+    get:
+      tags:
+        - User
+      summary: 'Get user referrals'
+      description: 'Retrieve referrals initiated by the authenticated user, who referred them, and their referral eligibility status'
+      operationId: getUserReferrals
+      responses:
+        '200':
+          description: 'successful operation'
+          content:
+            application/json:
+              schema:
+                properties:
+                  referred_players: { type: array, items: { properties: { id: { type: string, format: uuid, example: 083e2257-c7d6-444d-ac17-e5334ede9b27 }, status: { type: string, enum: [pending, active, rejected, completed], example: active }, initiator: { properties: { id: { type: string, format: uuid, example: 123e4567-e89b-12d3-a456-426614174000 }, name: { type: string, example: PlayerOne } }, type: object, nullable: true }, referred: { properties: { id: { type: string, format: uuid, example: 987fcdeb-51a2-43d7-b890-123456789abc }, name: { type: string, example: PlayerTwo } }, type: object, nullable: true }, activated_at: { type: string, format: date-time, example: '2026-12-01T12:00:00+00:00', nullable: true }, completed_at: { type: string, format: date-time, example: null, nullable: true }, rejected_at: { type: string, format: date-time, example: null, nullable: true }, created_at: { type: string, format: date-time, example: '2026-12-01T11:55:00+00:00', nullable: true } }, type: object } }
+                  referred_by: { description: 'Referral record if the authenticated user was referred by someone', properties: { id: { type: string, format: uuid, example: 083e2257-c7d6-444d-ac17-e5334ede9b27 }, status: { type: string, enum: [pending, active, rejected, completed], example: completed }, initiator: { properties: { id: { type: string, format: uuid, example: 123e4567-e89b-12d3-a456-426614174000 }, name: { type: string, example: PlayerOne } }, type: object, nullable: true }, referred: { properties: { id: { type: string, format: uuid, example: 987fcdeb-51a2-43d7-b890-123456789abc }, name: { type: string, example: PlayerTwo } }, type: object, nullable: true }, activated_at: { type: string, format: date-time, nullable: true }, completed_at: { type: string, format: date-time, nullable: true }, rejected_at: { type: string, format: date-time, nullable: true }, created_at: { type: string, format: date-time, nullable: true } }, type: object, nullable: true }
+                  can_be_referred: { type: boolean, example: true }
+                  ineligible_reason: { type: string, example: null, nullable: true }
+                type: object
+        '400':
+          description: 'Referrals are disabled'
+        '401':
+          description: Unauthenticated
+      security:
+        -
+          community-passport: []
+  /api/v1/user/me/referrals/claim:
+    post:
+      tags:
+        - User
+      summary: 'Claim a referral'
+      description: "Claim a referral for the authenticated user by specifying the referring player's UUID"
+      operationId: claimUserReferral
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - initiator_id
+              properties:
+                initiator_id:
+                  description: 'UUID of the referring player'
+                  type: string
+                  example: 083e2257-c7d6-444d-ac17-e5334ede9b27
+              type: object
+      responses:
+        '201':
+          description: 'Referral claimed successfully'
+          content:
+            application/json:
+              schema:
+                properties:
+                  referral: { properties: { id: { type: string, format: uuid, example: 083e2257-c7d6-444d-ac17-e5334ede9b27 }, status: { type: string, enum: [pending, active, rejected, completed], example: active }, initiator: { properties: { id: { type: string, format: uuid, example: 123e4567-e89b-12d3-a456-426614174000 }, name: { type: string, example: PlayerOne } }, type: object, nullable: true }, referred: { properties: { id: { type: string, format: uuid, example: 987fcdeb-51a2-43d7-b890-123456789abc }, name: { type: string, example: PlayerTwo } }, type: object, nullable: true }, activated_at: { type: string, format: date-time, example: '2026-12-01T12:00:00+00:00', nullable: true }, completed_at: { type: string, format: date-time, example: null, nullable: true }, rejected_at: { type: string, format: date-time, example: null, nullable: true }, created_at: { type: string, format: date-time, example: '2026-12-01T12:00:00+00:00', nullable: true } }, type: object }
+                type: object
+        '400':
+          description: 'Referrals are disabled'
+        '401':
+          description: Unauthenticated
+        '404':
+          description: 'Referrer not found'
+        '422':
+          description: 'Validation error or referral eligibility check failed'
+      security:
+        -
+          community-passport: []
   /api/v1/report:
     post:
       tags:
@@ -1852,6 +1918,7 @@ paths:
             enum:
               - top-voters
               - top-donors
+              - top-referrers
           example: top-voters
       responses:
         '200':
